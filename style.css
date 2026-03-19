@@ -1,0 +1,184 @@
+/* Sidebar Styling */
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0f0c29, #302b63);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Sidebar Profile Header */
+[data-testid="stSidebar"] h3 {
+    color: #FF4B4B;
+    font-size: 1.2rem;
+    padding-top: 1rem;
+}
+
+/* Navigation Radio Selection (Global Centering for horizontal) */
+div.stRadio>div[role="radiogroup"] {
+    justify-content: center;
+    gap: 2rem;
+    padding-left: 2rem;
+}
+
+[data-testid="stSidebar"] .stRadio>label {
+    display: none;
+}
+
+[data-testid="stSidebar"] div[role="radiogroup"] {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+/* Logout Button */
+.stButton>button[key="logout_btn"] {
+    background: transparent;
+    border: 1px solid #FF4B4B !important;
+    color: #FF4B4B !important;
+}
+
+.stButton>button[key="logout_btn"]:hover {
+    background: rgba(255, 75, 75, 0.1);
+    color: #FF4B4B !important;
+}
+
+/* Main App Background */
+.stApp {
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: #ffffff;
+}
+
+/* Movie Card Styling */
+.movie-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    border-color: #FF4B4B;
+}
+
+/* General Button Styling */
+.stButton>button {
+    border-radius: 20px;
+    border: none;
+    background: linear-gradient(90deg, #FF4B4B, #FF8008);
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.stButton>button:hover {
+    opacity: 0.9;
+    transform: scale(1.05);
+}
+
+/* Headers */
+h1,
+h2,
+h3 {
+    font-family: 'Outfit', sans-serif;
+    color: #FF4B4B;
+}
+
+/* ═══════════════════════════════════════════ */
+/* ADMIN SYSTEM STYLES                        */
+/* ═══════════════════════════════════════════ */
+
+/* Admin gold accent for admin-specific headers */
+.admin-header h1 {
+    color: #FFD700 !important;
+}
+
+/* Shimmer animation for announcement banners */
+@keyframes shimmer {
+    0% {
+        background-position: -200% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+/* Admin sidebar gold override */
+[data-testid="stSidebar"] .admin-badge h3 {
+    color: #FFD700 !important;
+}
+
+/* Admin metric cards with glassmorphism */
+.admin-card {
+    background: rgba(255, 215, 0, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.admin-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.15);
+    border-color: rgba(255, 215, 0, 0.5);
+}
+
+/* Status badges */
+.badge-active {
+    color: #00CC96;
+    background: rgba(0, 204, 150, 0.15);
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.badge-banned {
+    color: #EF553B;
+    background: rgba(239, 85, 59, 0.15);
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.badge-admin {
+    color: #FFD700;
+    background: rgba(255, 215, 0, 0.15);
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+/* Admin dataframe styling */
+.stDataFrame {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Announcement banner pulse */
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 5px rgba(255, 215, 0, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+    }
+}
+
+.announcement-banner {
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Admin form styling */
+.stForm {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 215, 0, 0.15);
+}
