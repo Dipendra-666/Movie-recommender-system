@@ -1,0 +1,50 @@
+# ── Git ──────────────────────────
+.git
+.gitattributes
+.gitignore
+
+# ── Python ───────────────────────
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ── IDE / Editor ─────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS Files ─────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ── Notebooks & Checkpoints ─────
+*.ipynb
+.ipynb_checkpoints/
+
+# ── Docs ─────────────────────────
+README.md
+LICENSE
+
+# ── Scratch / Temp ───────────────
+scratch/
+
+# ── Streamlit secrets (injected at runtime via env var) ──
+.streamlit/secrets.toml
+
+# ── SQLite DB (created at runtime) ──
+*.db
+
+# ── Docker ───────────────────────
+Dockerfile
+.dockerignore
+
+# ── CI/CD & K8s (not needed in image) ──
+.github/
+helm/
+argocd/
+k8s/
