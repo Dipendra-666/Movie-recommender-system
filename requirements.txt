@@ -7,3 +7,4 @@ scikit-learn
 urllib3
 bcrypt
 SQLAlchemy
+plotly
