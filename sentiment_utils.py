@@ -36,6 +36,41 @@ POSITIVE_WORDS = {
     "best", "favorite", "favourite", "top", "unforgettable", "timeless",
 }
 
+# ─── Negative Word Lexicon ───────────────────────────────────────────────────
+NEGATIVE_WORDS = {
+    # ── Common everyday negative words (base forms) ──
+    "hate", "bad", "ugly", "lame", "suck", "sucks", "sucked", "meh",
+    # ── Adjectives ──
+    "terrible", "awful", "horrible", "dreadful", "atrocious", "appalling",
+    "disgusting", "revolting", "pathetic", "pitiful", "dismal", "lousy",
+    "mediocre", "weak", "poor", "inferior", "substandard",
+    "disappointing", "unsatisfying", "boring", "dull",
+    "tedious", "monotonous", "bland", "predictable", "cliched", "cliche",
+    "stupid", "idiotic", "ridiculous", "absurd", "nonsensical", "incoherent",
+    "pointless", "meaningless", "forgettable", "shallow", "hollow",
+    "overrated", "pretentious", "insufferable", "unbearable", "painful",
+    "excruciating", "frustrating", "annoying", "irritating", "offensive",
+    "disturbing", "confusing", "convoluted", "slow", "dragging", "dragged",
+    # ── Verbs (all tenses) ──
+    "hated", "hates", "hating", "disliked", "dislike", "dislikes",
+    "despised", "despise", "loathed", "loathe", "abhorred", "detested",
+    "wasted", "ruined", "ruin", "destroyed", "destroy",
+    "failed", "fail", "disappointed", "disappoint", "bored", "bore",
+    # ── Nouns ──
+    "waste", "garbage", "trash", "junk", "disaster", "catastrophe", "mess",
+    "failure", "flop", "disappointment", "letdown", "nightmare",
+    # ── Adverbs ──
+    "terribly", "awfully", "horribly", "poorly", "badly", "miserably",
+    # ── Common negative tokens ──
+    "worst", "avoid", "skip",
+}
+
+# ─── Negation Words ──────────────────────────────────────────────────────────
+NEGATION_WORDS = {
+    "not", "no", "never", "neither", "nor", "wasn't", "isn't", "aren't",
+    "didn't", "don't", "doesn't", "won't", "wouldn't", "couldn't", "shouldn't",
+    "hardly", "barely", "scarcely",
+}
 
 def analyze_sentiment(text):
     if not text:
