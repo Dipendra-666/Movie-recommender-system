@@ -72,6 +72,46 @@ NEGATION_WORDS = {
     "hardly", "barely", "scarcely",
 }
 
+def _tokenize(text: str) -> list:
+    """Lowercase and split text into word tokens, removing punctuation."""
+    import re
+    text = text.lower()
+    tokens = re.findall(r"\b[a-z']+\b", text)
+    return tokens
+
+def _compute_polarity(tokens: list) -> float:
+    """
+    Computes a polarity score in range [-1, 1].
+    
+    Algorithm:
+    1. Slide a window of size 3 over every token.
+    2. If any of the 3 preceding tokens is a negation word,
+       flip the sentiment contribution of the current word.
+    3. Sum contributions: +1 for positive, -1 for negative.
+    4. Normalize by total sentiment words found.
+    """
+    score = 0
+    sentiment_word_count = 0
+
+    for i, token in enumerate(tokens):
+        # Look back up to 3 tokens for a negation
+        window_start = max(0, i - 3)
+        preceding = tokens[window_start:i]
+        is_negated = any(w in NEGATION_WORDS for w in preceding)
+
+        if token in POSITIVE_WORDS:
+            sentiment_word_count += 1
+            score += -1 if is_negated else +1
+        elif token in NEGATIVE_WORDS:
+            sentiment_word_count += 1
+            score += +1 if is_negated else -1  # e.g. "not bad" → positive
+
+    if sentiment_word_count == 0:
+        return 0.0
+
+    # Normalize to [-1, 1]
+    return score / sentiment_word_count
+
 def analyze_sentiment(text):
     if not text:
         return "Neutral"
