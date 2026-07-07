@@ -191,6 +191,7 @@ Desktop.ini
 *.bak
 *.swp
 *~
+scratch/
 
 # NLTK data
 nltk_data/
