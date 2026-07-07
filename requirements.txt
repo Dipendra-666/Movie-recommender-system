@@ -8,3 +8,4 @@ urllib3
 bcrypt
 SQLAlchemy
 plotly
+scipy
