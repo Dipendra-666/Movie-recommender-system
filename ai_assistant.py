@@ -1,8 +1,25 @@
 import pandas as pd
 import numpy as np
+import scipy.sparse as sp
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import cosine_similarity
 import streamlit as st
+
+def custom_cosine_similarity(X, Y):
+    if not sp.issparse(X):
+        X = sp.csr_matrix(X)
+    if not sp.issparse(Y):
+        Y = sp.csr_matrix(Y)
+        
+    dot_prod = X.dot(Y.T).toarray()
+    
+    X_norm = np.sqrt(np.array(X.power(2).sum(axis=1)))
+    Y_norm = np.sqrt(np.array(Y.power(2).sum(axis=1)))
+    
+    X_norm[X_norm == 0] = 1e-9
+    Y_norm[Y_norm == 0] = 1e-9
+    
+    denominator = X_norm @ Y_norm.T
+    return dot_prod / denominator
 
 class CinemaOracle:
     def __init__(self, movies_df):
@@ -14,7 +31,7 @@ class CinemaOracle:
     def find_movies_by_description(self, description, top_n=5):
         """Finds movies based on a text description using TF-IDF similarity."""
         query_vec = self.vectorizer.transform([description])
-        similarities = cosine_similarity(query_vec, self.tfidf_matrix).flatten()
+        similarities = custom_cosine_similarity(query_vec, self.tfidf_matrix).flatten()
         
         # Get top indices
         top_indices = similarities.argsort()[-top_n:][::-1]
