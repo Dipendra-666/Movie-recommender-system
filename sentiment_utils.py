@@ -1,5 +1,10 @@
-from textblob import TextBlob
+"""
+Custom Sentiment Analysis — Lexicon-based polarity scoring.
+Replaces TextBlob. Uses a curated word list to compute a sentiment polarity
+score, then classifies the text as Positive, Negative, or Neutral.
+"""
 
+# ─── Positive Word Lexicon ───────────────────────────────────────────────────
 POSITIVE_WORDS = {
     # ── Common everyday positive words (base forms) ──
     "love", "like", "good", "nice", "cool", "fine", "fun", "happy",
@@ -112,13 +117,24 @@ def _compute_polarity(tokens: list) -> float:
     # Normalize to [-1, 1]
     return score / sentiment_word_count
 
-def analyze_sentiment(text):
-    if not text:
+def analyze_sentiment(text: str) -> str:
+    """
+    Classifies text as 'Positive', 'Negative', or 'Neutral'.
+
+    Thresholds (tuned to match original TextBlob behaviour):
+      polarity >= 0.2  → Positive
+      polarity < -0.1  → Negative
+      otherwise        → Neutral
+    """
+    if not text or not text.strip():
         return "Neutral"
-    analysis = TextBlob(text)
-    if analysis.sentiment.polarity >= 0.5:
+
+    tokens = _tokenize(text)
+    polarity = _compute_polarity(tokens)
+
+    if polarity >= 0.2:
         return "Positive"
-    elif analysis.sentiment.polarity < -0.1:
+    elif polarity < -0.1:
         return "Negative"
     else:
         return "Neutral"
